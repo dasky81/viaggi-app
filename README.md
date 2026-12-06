@@ -1,0 +1,25 @@
+# Viaggi.app
+
+Static interface plus Vercel Node API functions. Production deploys from `main`.
+
+## Features
+- Stays planning, local saved trips and destination guides.
+- AI-generated five-question quiz with bounded recent-question history.
+- Personalized vacation plan via the existing Gemini provider.
+- Dedicated links to Meteo.travel and Oroscopo.travel.
+- Supabase magic-link accounts, opt-in newsletter preference and browser push subscriptions.
+- Private-by-default journals with one photo or video (50 MB max), public discovery, bookmarks, reports and owner controls.
+
+## Configuration
+Public project URL, publishable key and VAPID public key are in `app-config.js`. Never add service-role or private keys there. Vercel requires `GEMINI_API_KEY` and `VAPID_PRIVATE_KEY` (server secrets). The Supabase project has site URL `https://viaggi.app`, custom SMTP and the schema in `db/schema.sql`.
+
+Media bucket `travel-diaries` is private. Access uses RLS and authenticated downloads. Public post media can be downloaded by anonymous visitors while the post is public. Making content private does not recall copies already downloaded by third parties. Newsletter consent is stored only after verified login; no automatic campaign was enabled. Push requires explicit browser permission; `/api/push-test` sends only to the authenticated user's registered endpoint.
+
+## Development
+`npm ci`; rebuild the locally bundled Supabase SDK with `node scripts/build-client.mjs`. JavaScript modules use pinned versions in the lockfile. No frontend build is required to deploy the checked-in assets.
+
+## Checks
+`node --check community.js`, `node --check travel.js`, `node --check api/ask-ai.js`, `node --check api/push-test.js`. Database owner/public/cross-user RLS boundaries were tested with transaction-scoped fixtures and rolled back.
+
+## Operational limits
+This is the first community release, not a fully moderated social network. Reports are recorded in `travel_reports` for review. AI outputs are suggestions, not live booking inventory. AI request throttling is best effort per warm instance; platform-wide abuse controls and volume-based limits must be set before large-scale promotion. Newsletter campaign delivery is not scheduled.

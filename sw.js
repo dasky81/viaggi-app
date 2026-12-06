@@ -1,0 +1,2 @@
+self.addEventListener('push',event=>{let data={};try{data=event.data?.json()||{};}catch{}event.waitUntil(self.registration.showNotification(data.title||'Viaggi.app',{body:data.body||'Una nuova idea per il tuo prossimo viaggio.',tag:'viaggi-update',data:{url:typeof data.url==='string'&&data.url.startsWith('/')&&!data.url.startsWith('//')?data.url:'/'}}));});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(clients.openWindow(new URL(event.notification.data?.url||'/',self.location.origin).href));});
