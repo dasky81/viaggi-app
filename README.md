@@ -23,3 +23,13 @@ Media bucket `travel-diaries` is private. Access uses RLS and authenticated down
 
 ## Operational limits
 This is the first community release, not a fully moderated social network. Reports are recorded in `travel_reports` for review. AI outputs are suggestions, not live booking inventory. AI request throttling is best effort per warm instance; platform-wide abuse controls and volume-based limits must be set before large-scale promotion. Newsletter campaign delivery is not scheduled.
+
+## Search and saved itineraries (December 2026)
+- Search-first responsive home; five recent searches retained locally with a clear control.
+- Filterable editorial guides and existing partner/network services. These are planning resources, not hotel inventory; no fabricated prices or availability.
+- Day-by-day editable itinerary, including the return day, plus optional AI proposal and personal notes. Search accepts 1–60 nights.
+- Save/reopen on the same device, copy and download as plain text. Existing local v1 records remain readable. Changing a search warns about unsaved edits.
+- `Salva nel profilo` stores an explicit private snapshot in the existing RLS-protected `travel_cloud_trips` table; no database migration. The existing text column also accepts a versioned JSON document (`viaggi.trip.v2`), decoded before display. Earlier plain-text plans remain readable. Each cloud save creates a copy and is capped at the existing 40,000 character limit.
+- Mobile bottom navigation: Esplora, Cerca, I miei viaggi, Diario, Profilo. No new frontend dependency.
+
+Validation: `node --test tests/trip-model.test.mjs` verifies dates, daylight saving boundaries, legacy record migration and itinerary serialization. Browser QA covers desktop and a 390px embedded viewport, filters, manual edits and save/reopen after reload. Local static preview does not run Vercel API functions; AI and weather require the deployed environment. Authenticated cloud save requires a signed-in session.
