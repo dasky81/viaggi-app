@@ -33,3 +33,8 @@ This is the first community release, not a fully moderated social network. Repor
 - Mobile bottom navigation: Esplora, Cerca, I miei viaggi, Diario, Profilo. No new frontend dependency.
 
 Validation: `node --test tests/trip-model.test.mjs` verifies dates, daylight saving boundaries, legacy record migration and itinerary serialization. Browser QA covers desktop and a 390px embedded viewport, filters, manual edits and save/reopen after reload. Local static preview does not run Vercel API functions; AI and weather require the deployed environment. Authenticated cloud save requires a signed-in session.
+
+## Visual refresh
+Photographic destination cards use local optimized WebP files in `assets/`; the hero has a responsive source and other photographs load lazily. Sources are linked from “Crediti foto”. Section colours distinguish nature, cities, experiences and planning, while body copy stays on solid light backgrounds. Mobile search tabs have short labels; the vacation planner uses full-width dates. Decorative motion only affects photographs and the weather/horoscope icons, and is disabled by `prefers-reduced-motion`. Text and form controls never fade during scroll.
+
+Visual checks cover desktop plus 320/360/390px embedded mobile viewports. No new runtime dependency was added.

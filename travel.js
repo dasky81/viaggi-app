@@ -21,7 +21,7 @@ function showSearch(search,scroll=true){
  $('search-summary').textContent=`${formatDate(currentSearch.checkin)} – ${formatDate(currentSearch.checkout)} · ${nights} ${nights===1?'notte':'notti'} · ${currentSearch.guests} ${currentSearch.guests===1?'adulto':'adulti'}`;
  $('results').classList.remove('hidden');$('itinerary-editor').classList.toggle('hidden',!(currentPlan||search.days?.length));$('plan-output').value=currentPlan;$('plan-status').textContent='';
  renderResults();renderDayTabs();renderDay();updateSaveState();
- if(scroll){$('results').scrollIntoView({behavior:'smooth',block:'start'});$('results').focus({preventScroll:true});}
+ if(scroll){$('results').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});$('results').focus({preventScroll:true});}
 }
 $('year').textContent=new Date().getFullYear();const today=localDate();$('checkin').min=today;$('checkin').value=nextDate(today);$('checkout').min=nextDate($('checkin').value);$('checkout').value=nextDate($('checkin').value);$('trip-count').textContent=readTrips().length;
 $('checkin').addEventListener('change',()=>{if(!$('checkin').value)return;$('checkout').min=nextDate($('checkin').value);if($('checkout').value<=$('checkin').value)$('checkout').value=nextDate($('checkin').value);});
@@ -31,7 +31,7 @@ function renderRecent(){const box=$('recent-searches');box.replaceChildren();con
 renderRecent();
 $('stay-search').addEventListener('submit',e=>{e.preventDefault();const search={destination:$('destination').value.trim(),checkin:$('checkin').value,checkout:$('checkout').value,guests:Number($('guests').value)};$('form-error').textContent='';if(!validSearch(search,localDate())){$('form-error').textContent='Controlla destinazione e date: scegli da 1 a 60 notti, con arrivo da oggi.';return;}if(!canLeaveEditor())return;rememberSearch(search);showSearch(search);});
 function canLeaveEditor(){if(!dirty)return true;return window.confirm('Hai modifiche all’itinerario non salvate. Vuoi cambiare ricerca e lasciarle?');}
-function focusSearch(){ $('stay-search').scrollIntoView({behavior:'smooth',block:'center'});$('destination').focus({preventScroll:true});}
+function focusSearch(){ $('stay-search').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});$('destination').focus({preventScroll:true});}
 $('edit-search').addEventListener('click',focusSearch);
 document.querySelectorAll('[data-destination]').forEach(b=>b.addEventListener('click',()=>{$('destination').value=b.dataset.destination;focusSearch();}));
 const SERVICES=[
@@ -63,7 +63,7 @@ function saveCurrent(withPlan=false){
  if(writeTrips(trips)){currentId=existing.id;if(withPlan){dirty=false;$('plan-status').textContent='Itinerario salvato su questo dispositivo.';}notify(withPlan?'Itinerario salvato.':'Viaggio salvato su questo dispositivo.');}
 }
 $('save-search').addEventListener('click',()=>saveCurrent());$('save-plan').addEventListener('click',()=>saveCurrent(true));
-function openEditor(){if(!currentSearch)return;$('itinerary-editor').classList.remove('hidden');renderDayTabs();renderDay();$('itinerary-title').scrollIntoView({behavior:'smooth',block:'start'});}
+function openEditor(){if(!currentSearch)return;$('itinerary-editor').classList.remove('hidden');renderDayTabs();renderDay();$('itinerary-title').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
 $('manual-plan').addEventListener('click',openEditor);
 function renderDayTabs(){const tabs=$('day-tabs');tabs.replaceChildren();currentDays.forEach((day,index)=>{const b=button(`Giorno ${index+1}`,()=>{currentDay=index;renderDayTabs();renderDay();$('day-tabs').children[index].focus({preventScroll:true});},index===currentDay?'selected':'');b.setAttribute('aria-pressed',String(index===currentDay));b.setAttribute('aria-controls','day-editor');tabs.append(b);});}
 function renderDay(){const day=currentDays[currentDay],box=$('day-editor');box.replaceChildren();if(!day)return;box.append(node('h4',`${formatDate(day.date)}${currentDay===currentDays.length-1?' · Giorno di rientro':''}`));const titleLabel=node('label','Il tema della giornata'),title=document.createElement('input');title.maxLength=100;title.value=day.title;title.placeholder='Per esempio: centro storico e tramonto';title.addEventListener('input',()=>{day.title=title.value;markDirty();});titleLabel.append(title);const notesLabel=node('label','Tappe e note'),notes=document.createElement('textarea');notes.rows=5;notes.maxLength=4000;notes.value=day.notes;notes.placeholder='Una tappa per riga. Aggiungi luoghi, pause e dettagli utili.';notes.addEventListener('input',()=>{day.notes=notes.value;markDirty();});notesLabel.append(notes);box.append(titleLabel,notesLabel);}
@@ -93,7 +93,7 @@ $('privacy-info').addEventListener('click',()=>showInfo('Dati e privacy',[
 'La newsletter è facoltativa, separata dall’accesso e disattivata finché non la scegli. Puoi cambiare scelta dal profilo. Le notifiche push richiedono un’ulteriore scelta e il permesso del browser; puoi revocarle nel profilo o nelle impostazioni del browser.',
 'I post del diario sono privati per impostazione iniziale. Se scegli Pubblico, titolo, pseudonimo, testo, destinazione e foto o video saranno visibili a chiunque. Puoi renderli privati o eliminarli. Eventuali copie già conservate da altri non possono essere ritirate. Le foto possono contenere metadati: rimuovi dati di posizione o informazioni personali prima di caricarle.',
 'Quiz, itinerari e organizzatore della vacanza inviano i dati che inserisci al servizio Gemini di Google tramite il server di Viaggi.app. Non inserire dati personali, documenti o informazioni sanitarie. I suggerimenti sono generati automaticamente e vanno verificati.',
-'Questa pagina non carica strumenti pubblicitari o di analisi. L’immagine di copertina viene caricata da Unsplash. Visitando Logitravel, Meteo.travel, Oroscopo.travel o gli altri portali del network si applicano le loro informative.'
+'Questa pagina non carica strumenti pubblicitari o di analisi. Le fotografie provengono da Unsplash e vengono caricate direttamente dal sito. Visitando Logitravel, Meteo.travel, Oroscopo.travel o gli altri portali del network si applicano le loro informative.'
 ]));
 $('partner-info').addEventListener('click',()=>showInfo('Come prenotare',['Viaggi.app ti aiuta a raccogliere idee e organizzare il soggiorno. In questa versione non mostra disponibilità in tempo reale e non conferma prenotazioni.','Il pulsante Cerca su Logitravel apre la pagina del partner con il codice di affiliazione già configurato: destinazione, date e ospiti devono essere reinseriti sul sito del partner. Prezzi, condizioni, pagamenti, modifiche e assistenza sono quelli indicati dal partner durante la prenotazione.','I collegamenti ai portali del network servono a esplorare le loro proposte e non costituiscono un pacchetto acquistabile con un unico pagamento.']));
 const GUIDES = {
