@@ -36,8 +36,7 @@ $('edit-search').addEventListener('click',focusSearch);
 document.querySelectorAll('[data-destination]').forEach(b=>b.addEventListener('click',()=>{$('destination').value=b.dataset.destination;focusSearch();}));
 const SERVICES=[
  {type:'stay',label:'SOGGIORNI · PARTNER',title:'Le proposte di Logitravel',description:'Verifica offerte e disponibilità sul sito del partner, reinserendo meta, date e ospiti.',action:'Cerca su Logitravel',href:'https://www.logitravel.it/?amc=performance.logitravel.540017.560386.CRT2M0cALgB',affiliate:true},
- {type:'stay',label:'SOGGIORNI · NETWORK',title:'Ospitalità con BnB.city',description:'Esplora il portale del network per trovare idee di soggiorno. Il collegamento apre la homepage.',action:'Esplora BnB.city',href:'https://bnb.city'},
- {type:'experience',label:'ESPERIENZE · NETWORK',title:'Campagna e sapori',description:'Scopri ospitalità rurale e spunti per una pausa nella natura su Agriturismi.app.',action:'Esplora Agriturismi.app',href:'https://agriturismi.app'},
+ {type:'stay',label:'SOGGIORNI · NETWORK',title:'Ospitalità con BnB.city',description:'Consulta le guide locali di BnB.city. Il portale è in preapertura: le strutture non sono ancora prenotabili.',action:'Esplora BnB.city',href:'https://bnb.city'},
  {type:'experience',label:'ESPERIENZE · NETWORK',title:'Cantine e territorio',description:'Idee per conoscere il territorio attraverso il vino. Verifica visite e disponibilità sul portale.',action:'Esplora Cantine.app',href:'https://cantine.app'}
 ];
 function renderResults(){
@@ -125,3 +124,4 @@ dolomiti: {title:'Dolomiti, cambia prospettiva', paragraphs:[
 document.querySelectorAll('[data-guide]').forEach(button=>button.addEventListener('click',()=>{const guide=GUIDES[button.dataset.guide];if(guide)showInfo(guide.title,guide.paragraphs);}));
 function updateNavigation(){const hash=location.hash||'#soggiorni';document.querySelectorAll('.header nav a,.mobile-nav a').forEach(link=>{const active=link.getAttribute('href')===hash;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}
 window.addEventListener('hashchange',updateNavigation);updateNavigation();
+
