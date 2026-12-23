@@ -36,10 +36,10 @@ $('edit-search').addEventListener('click',focusSearch);
 document.querySelectorAll('[data-destination]').forEach(b=>b.addEventListener('click',()=>{$('destination').value=b.dataset.destination;focusSearch();}));
 const SERVICES=[
  {type:'stay',label:'SOGGIORNI · PARTNER',title:'Le proposte di Logitravel',description:'Verifica offerte e disponibilità sul sito del partner, reinserendo meta, date e ospiti.',action:'Cerca su Logitravel',href:'https://www.logitravel.it/?amc=performance.logitravel.540017.560386.CRT2M0cALgB',affiliate:true},
- {type:'stay',label:'SOGGIORNI · NETWORK',title:'Ospitalità con BnB.city',description:'Consulta le guide locali di BnB.city. Il portale è in preapertura: le strutture non sono ancora prenotabili.',action:'Esplora BnB.city',href:'https://bnb.city'},
- {type:'stay',label:'CAMPAGNA · NETWORK',title:'Agriturismi e natura',description:'Esplora il portale dedicato all’ospitalità rurale e alle esperienze in campagna. Verifica le proposte disponibili sul sito.',action:'Esplora Agriturismi.app',href:'https://www.agriturismi.app'},
- {type:'experience',label:'MARE · NETWORK',title:'Ispirazioni per una crociera',description:'Guide e destinazioni per viaggiare via mare. Consulta le proposte disponibili sul portale.',action:'Esplora Crociera.app',href:'https://crociera.app'},
- {type:'experience',label:'ESPERIENZE · NETWORK',title:'Cantine e territorio',description:'Idee per conoscere il territorio attraverso il vino. Verifica visite e disponibilità sul portale.',action:'Esplora Cantine.app',href:'https://www.cantine.app'}
+ {type:'stay',label:'SOGGIORNI · NETWORK',title:'Ospitalità con BnB.city',description:'Consulta le guide locali di BnB.city. Il portale è in preapertura: le strutture non sono ancora prenotabili.',action:'Esplora BnB.city',href:'#bnb'},
+ {type:'stay',label:'CAMPAGNA · NETWORK',title:'Agriturismi e natura',description:'Esplora il portale dedicato all’ospitalità rurale e alle esperienze in campagna. Verifica le proposte disponibili sul sito.',action:'Esplora Agriturismi.app',href:'#agriturismi'},
+ {type:'experience',label:'MARE · NETWORK',title:'Ispirazioni per una crociera',description:'Guide e destinazioni per viaggiare via mare. Consulta le proposte disponibili sul portale.',action:'Esplora Crociera.app',href:'#crociere'},
+ {type:'experience',label:'ESPERIENZE · NETWORK',title:'Cantine e territorio',description:'Idee per conoscere il territorio attraverso il vino. Verifica visite e disponibilità sul portale.',action:'Esplora Cantine.app',href:'#cantine'}
 ];
 function renderResults(){
  const query=normalizePlace(currentSearch.destination);const guideKey=Object.keys(GUIDES).find(k=>query.split(',')[0].trim()===k);const items=[...SERVICES];
