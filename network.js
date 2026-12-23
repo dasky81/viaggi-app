@@ -63,7 +63,7 @@ function render(panel){
    document.getElementById('info-dialog').showModal();
   });
   const create=make('button','Crea itinerario','secondary');create.type='button';create.addEventListener('click',()=>plan(item));
-  actions.append(details,create);body.append(actions);card.append(image,body);list.append(card);
+  actions.append(details,create);body.append(actions);if(key==='cantine'){const cover=make('div',null,'network-wine-cover');cover.append(make('span','Cantine.app'),make('strong',item.region));card.append(cover,body);}else card.append(image,body);list.append(card);
  }
  if(!items.length){const empty=make('div',null,'network-empty');empty.append(make('h4','Nessuna idea con questi filtri'),make('p','Prova un’altra ricerca o visualizza tutte le proposte editoriali.'));const reset=make('button','Azzera filtri','secondary');reset.type='button';reset.addEventListener('click',()=>{form.reset();render(panel);});empty.append(reset);list.append(empty);}
 }
