@@ -22,3 +22,20 @@ document.getElementById('photo-credits')?.addEventListener('click',()=>{
  ]){const p=document.createElement('p'),a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='text-button';p.append(a);body.append(p);}
  document.getElementById('info-dialog').showModal();
 });
+
+
+// Keep the collapsed journey control current without changing saved-trip behaviour.
+const journeyDetails=document.getElementById('journey-details');
+const stayForm=document.getElementById('stay-search');
+function syncJourneySummary(){
+ const start=document.getElementById('checkin').value,end=document.getElementById('checkout').value;
+ const guests=document.getElementById('guests').selectedOptions[0]?.textContent||'';
+ const fmt=v=>new Date(v+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+ document.getElementById('journey-summary').textContent=start&&end?fmt(start)+' – '+fmt(end)+' · '+guests:'Scegli quando partire';
+}
+stayForm.addEventListener('change',()=>requestAnimationFrame(syncJourneySummary));
+stayForm.addEventListener('invalid',e=>{if(journeyDetails.contains(e.target))journeyDetails.open=true;},true);
+window.addEventListener('load',syncJourneySummary);
+window.addEventListener('pageshow',syncJourneySummary);
+new MutationObserver(syncJourneySummary).observe(document.getElementById('search-summary'),{childList:true});
+requestAnimationFrame(syncJourneySummary);

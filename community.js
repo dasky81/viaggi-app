@@ -18,7 +18,7 @@ function openAccount(){message('account-status','');el('account-dialog').showMod
 el('open-account').addEventListener('click',openAccount);
 el('account-privacy').addEventListener('click',()=>{el('account-dialog').close();el('privacy-info').click();});
 async function userChanged(next){
- user=next;profile=null;el('open-account').textContent=user?'Il mio profilo':'Accedi / Registrati';el('signed-out').classList.toggle('hidden',!!user);el('signed-in').classList.toggle('hidden',!user);
+ user=next;profile=null;el('open-account').textContent=user?'Profilo':'Accedi';el('signed-out').classList.toggle('hidden',!!user);el('signed-in').classList.toggle('hidden',!user);
  if(!user){el('post-dialog').close();el('post-detail').replaceChildren();el('diary-feed').replaceChildren();clearMediaURLs();el('cloud-trips').replaceChildren();el('account-email').textContent='';el('composer-dialog').close();if(feedMode!=='public'){feedMode='public';updateFeedTabs();}await loadFeed(true);return;}
  el('account-email').textContent=user.email||'';
  const {data,error}=await supabase.from('traveler_profiles').select('*').eq('user_id',user.id).maybeSingle();

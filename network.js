@@ -70,4 +70,11 @@ function render(panel){
  if(!items.length){const empty=make('div',null,'network-empty');empty.append(make('h4','Nessuna idea con questi filtri'),make('p','Prova un’altra ricerca o visualizza tutte le proposte editoriali.'));const reset=make('button','Azzera filtri','secondary');reset.type='button';reset.addEventListener('click',()=>{form.reset();render(panel);});empty.append(reset);list.append(empty);}
 }
 for(const panel of panels){const form=panel.querySelector('form');form.addEventListener('submit',e=>{e.preventDefault();render(panel);});form.addEventListener('input',()=>render(panel));form.addEventListener('change',()=>render(panel));render(panel);}
-window.addEventListener('hashchange',activate);activate();
+function activateAndReveal(){
+ activate();
+ const target=document.getElementById(location.hash.slice(1));
+ if(target?.hasAttribute('data-network-panel'))requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+}
+window.addEventListener('hashchange',activateAndReveal);
+window.addEventListener('load',()=>{if(Object.hasOwn(catalog,location.hash.slice(1)))activateAndReveal();});
+activateAndReveal();
