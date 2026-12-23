@@ -177,3 +177,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1455ed; outline-offs
  .network-panel-footer { padding: 18px 16px; }
  .network-idea-actions .secondary { width: 100%; }
 }
+
+.network-wine-cover { min-height: 100px; background: #f7e9ef; color: #76354d; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-bottom: 1px solid #e8d4dd; }
+.network-wine-cover span { font-size: 13px; font-weight: 650; }
+.network-wine-cover strong { font-size: 20px; line-height: 1.3; }
