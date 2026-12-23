@@ -181,3 +181,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1455ed; outline-offs
 .network-wine-cover { min-height: 100px; background: #f7e9ef; color: #76354d; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-bottom: 1px solid #e8d4dd; }
 .network-wine-cover span { font-size: 13px; font-weight: 650; }
 .network-wine-cover strong { font-size: 20px; line-height: 1.3; }
+
+.network-shortcuts { display: flex; justify-content: center; gap: 36px; padding: 0 5%; border-bottom: 1px solid #dfe7f3; background: #f9fbff; }
+.network-shortcuts a { display: flex; align-items: center; min-height: 48px; color: #344b65; font-size: 15px; font-weight: 650; border-bottom: 3px solid transparent; padding: 10px 0; }
+.network-shortcuts a.selected { color: #164ac8; border-bottom-color: #1455ed; }
+@media (max-width: 720px) { .network-shortcuts { justify-content: space-between; gap: 10px; padding: 0 18px; } .network-shortcuts a { font-size: 14px; } }

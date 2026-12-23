@@ -48,3 +48,5 @@ Visual checks cover desktop plus 320/360/390px embedded mobile viewports. No new
 
 ## Internal network sections
 Four hash-addressable sections (`#bnb`, `#crociere`, `#agriturismi`, `#cantine`) live within Viaggi.app. Each has a local text/region filter, editorial cards, same-page advice dialogs and an action that seeds the existing editable itinerary using the current journey dates and travellers. External portal links remain secondary. No iframe, duplicated login, new API service or database migration is used. Cantine entries are selected from the current editorial directory and carry no price or availability claims. BnB and agriturismi are described as prelaunch; cruise routes are explicitly inspiration, not confirmed departures.
+
+Validation: existing four trip-model tests pass; desktop navigation between all four sections, region filtering, an empty search/reset, advice dialogs and mobile itinerary creation/save were checked in the browser. At 320px and 390px the page had no horizontal overflow. Top shortcuts expose all four internal sections; their selected link is kept visible in the section navigation. No paid dependency or service added.

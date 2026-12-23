@@ -31,9 +31,11 @@ const panels=[...document.querySelectorAll('[data-network-panel]')];
 const nav=document.getElementById('network-nav');
 function activate(){
  const key=location.hash.slice(1);
- const selected=Object.hasOwn(catalog,key)?key:'bnb';
+ const selected=Object.hasOwn(catalog,key)?key:(nav.querySelector('[aria-current]')?.hash.slice(1)||'bnb');
  for(const panel of panels)panel.hidden=panel.id!==selected;
- for(const a of nav.querySelectorAll('a')){const active=a.hash==='#'+selected;a.classList.toggle('selected',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+ for(const a of document.querySelectorAll('#network-nav a,.network-shortcuts a')){const active=a.hash==='#'+selected;a.classList.toggle('selected',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+ const activeLink=nav.querySelector('[aria-current]');
+ if(activeLink)nav.scrollLeft=Math.max(0,activeLink.offsetLeft-nav.clientWidth+activeLink.offsetWidth+8);
 }
 function plan(item){
  const searchForm=document.getElementById('stay-search');
