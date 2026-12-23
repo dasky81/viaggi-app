@@ -99,3 +99,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1455ed; outline-offs
  .experience .experience-label { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .destination-grid { scroll-behavior: auto; } }
+/* Native date controls need a full row on the narrowest screens. */
+@media (max-width: 359px) {
+ .header .account-button { width: 104px; min-width: 0; white-space: normal; flex-shrink: 0; line-height: 1.25; }
+ .search-tabs { font-size: 12px; grid-template-columns: 1fr 1.15fr 1fr .8fr; gap: 7px; }
+ .search-fields label:nth-child(2), .search-fields label:nth-child(3) { grid-column: 1 / -1; }
+}

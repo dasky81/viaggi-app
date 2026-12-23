@@ -38,3 +38,10 @@ Validation: `node --test tests/trip-model.test.mjs` verifies dates, daylight sav
 Photographic destination cards use local optimized WebP files in `assets/`; the hero has a responsive source and other photographs load lazily. Sources are linked from “Crediti foto”. Section colours distinguish nature, cities, experiences and planning, while body copy stays on solid light backgrounds. Mobile search tabs have short labels; the vacation planner uses full-width dates. Decorative motion only affects photographs and the weather/horoscope icons, and is disabled by `prefers-reduced-motion`. Text and form controls never fade during scroll.
 
 Visual checks cover desktop plus 320/360/390px embedded mobile viewports. No new runtime dependency was added.
+
+## Mobile and network refresh (23 December 2026)
+- Search category links, quick destination choices and explicit departure/return labels.
+- Sticky mobile header, touch targets, horizontal destination cards, two-column network cards and more readable itinerary/dialog controls. Native dates use full rows on screens below 360px.
+- Agriturismi.app, Cantine.app and Crociera.app linked from the home, footer and search resources. Network links stay in the same tab; Logitravel retains its existing sponsored link and separate tab. BnB.city stays clearly described as prelaunch, without bookable inventory claims.
+- Uses existing optimized photographs and a small CSS stylesheet. No added dependency, database, paid service or AI call.
+- Existing date/itinerary tests pass. Browser check at 390px covered quick destination selection, search, itinerary edits, local save, reload and reopen with notes preserved. Responsive QA uses a preview-branch-only iframe page; it is excluded from production.
